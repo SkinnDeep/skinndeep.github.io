@@ -1,90 +1,289 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Isaac Skinner’s manufacturing engineering portfolio, featuring CAD, sheet metal fabrication, 3D printing, and FPV builds.">
-<title>Isaac Skinner | Manufacturing Engineering</title>
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="stylesheet" href="portfolio.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isaac Skinner | Manufacturing &amp; Aerospace Systems</title>
+  <meta name="description" content="Manufacturing Engineering portfolio for Isaac Skinner: CAD and shop fabrication, FPV aircraft, StatCraft, RSLogix 500 PLC Simulator, and OnWorks.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portfolio.css?v=2">
 </head>
 <body>
-<header class="shell masthead">
-  <a class="brand" href="./">Isaac Skinner</a>
-  <nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#workbench">Workbench</a><a href="https://github.com/SkinnDeep">GitHub ↗</a></nav>
-</header>
-<main class="shell">
-  <div class="intro">
-    <p class="eyebrow">Portfolio / BYU Manufacturing Engineering</p>
-    <h1>Isaac Skinner</h1>
-    <p>I’m a manufacturing engineering student at BYU. I design parts in CAD, make them in the shop or on a 3D printer, and use what I learn from the build to improve the next version.</p>
-  </div>
-  <section id="work" aria-labelledby="work-title">
-    <div class="section-head"><h2 id="work-title">Selected projects</h2><span class="eyebrow">01–12</span></div>
-    <div class="projects"><article class="card wide" id="bend-gauge">
-  <div class="copy"><p class="eyebrow">01 / Latest 3D print · Shop tooling</p><h3>Angled bend gauge</h3><p>I designed and 3D printed this gauge to line up bends on a manual press brake and check that the end caps sit at the intended inset.</p></div>
-  <div class="gallery"><figure class="photo"><a href="assets/bend-gauge-print.webp"><img src="assets/bend-gauge-print.webp" alt="3D-printed angled gauge held against a bent sheet metal part" width="1115" height="836"></a><figcaption>Printed gauge against a sheet metal bend</figcaption></figure><figure class="cad"><a href="assets/bend-gauge-cad.webp"><img src="assets/bend-gauge-cad.webp" alt="CAD model of the angled gauge with raised edges and corner reliefs" width="719" height="596"></a><figcaption>Gauge CAD</figcaption></figure></div>
-</article>
-<article class="card wide" id="toolbox">
-  <div class="copy"><p class="eyebrow">02 / BYU Manufacturing Engineering · In fabrication</p><h3>Sheet metal toolbox</h3><p>I designed this 20-gauge mild steel toolbox for a BYU manufacturing engineering class and am currently fabricating it. Fitting the piano hinge showed how small alignment changes affect the way the lid closes.</p></div>
-  <div class="gallery"><figure class="photo"><a href="assets/toolbox-build.webp"><img src="assets/toolbox-build.webp" alt="Partially assembled steel toolbox with its handle beside it" width="1115" height="836"></a><figcaption>Current fabrication stage</figcaption></figure><figure class="cad"><a href="assets/toolbox-cad.webp"><img src="assets/toolbox-cad.webp" alt="CAD assembly of the toolbox with its handle and latch" width="930" height="580"></a><figcaption>CAD assembly</figcaption></figure></div>
-</article>
-<article class="card wide" id="fpv">
-  <div class="copy"><p class="eyebrow">03 / Aircraft builds</p><h3>FPV builds</h3><p>A selection of FPV quads I’ve built, with a closer look at the electronics inside a fixed-wing aircraft.</p></div>
-  <div class="gallery"><figure class="photo"><a href="assets/fpv-orange.webp"><img src="assets/fpv-orange.webp" alt="FPV quad with orange propellers" width="1110" height="836" loading="lazy"></a><figcaption>Quad with orange props</figcaption></figure><figure class="photo"><a href="assets/fpv-pair.webp"><img src="assets/fpv-pair.webp" alt="Two FPV quads with mint propellers and visible wiring" width="1115" height="836" loading="lazy"></a><figcaption>Two quad builds</figcaption></figure><figure class="photo"><a href="assets/fpv-purple.webp"><img src="assets/fpv-purple.webp" alt="Handheld FPV quad with purple propellers" width="627" height="836" loading="lazy"></a><figcaption>Quad with purple props</figcaption></figure><figure class="photo"><a href="assets/aircraft.webp"><img src="assets/aircraft.webp" alt="Open fixed-wing fuselage showing wiring and electronics" width="1115" height="836" loading="lazy"></a><figcaption>Fixed-wing electronics bay</figcaption></figure></div>
-</article>
-<article class="card" id="whoop">
-  <div class="copy"><p class="eyebrow">04 / FPV · Additive manufacturing</p><h3>Tiny Whoop</h3><p>I built this palm-sized FPV quad and made custom parts for it in PLA and TPU.</p></div>
-  <div class="gallery"><figure class="whoop"><a href="assets/whoop.webp"><img src="assets/whoop.webp" alt="Ducted Tiny Whoop quadcopter held in one hand" width="627" height="836" loading="lazy"></a><figcaption>Assembled quad</figcaption></figure></div>
-</article>
-<article class="card" id="drone-frame">
-  <div class="copy"><p class="eyebrow">05 / Additive manufacturing</p><h3>Experimental drone frame</h3><p>I used 3D printing to prototype an experimental drone frame.</p></div>
-  <div class="gallery"><figure class="photo"><a href="assets/drone-frame.webp"><img src="assets/drone-frame.webp" alt="Blue drone frame components on the build plate during printing" width="627" height="836" loading="lazy"></a><figcaption>Frame prototype on the build plate</figcaption></figure></div>
-</article>
-<article class="card" id="wind-tunnel">
-  <div class="copy"><p class="eyebrow">06 / BYU Aeronautics outreach</p><h3>Wind tunnel honeycomb</h3><p>I modeled and 3D printed a four-section honeycomb to straighten airflow in a small wind tunnel for school outreach demonstrations.</p></div>
-  <div class="gallery"><figure class=""><a href="assets/honeycomb-print.webp"><img src="assets/honeycomb-print.webp" alt="Four assembled sections of the white printed honeycomb" width="627" height="836" loading="lazy"></a><figcaption>Printed assembly</figcaption></figure><figure class="cad"><a href="assets/honeycomb-cad.webp"><img src="assets/honeycomb-cad.webp" alt="CAD model of the four numbered honeycomb sections" width="645" height="634" loading="lazy"></a><figcaption>CAD model</figcaption></figure></div>
-</article>
-<article class="card" id="beehive">
-  <div class="copy"><p class="eyebrow">07 / Client project</p><h3>Beehive spinner</h3><p>I designed and 3D printed a beehive-shaped spinning toy for a client to use at a book convention.</p></div>
-  <div class="gallery"><figure class="cad"><a href="assets/beehive-cad.webp"><img src="assets/beehive-cad.webp" alt="Gold beehive CAD model on a Black Rose Writing base" width="689" height="524" loading="lazy"></a><figcaption>CAD model</figcaption></figure><figure class=""><a href="assets/beehive-demo.webp"><img src="assets/beehive-demo.webp" alt="The assembled printed beehive toy" width="420" height="746" loading="lazy"></a><figcaption>Printed assembly · <a href="assets/beehive-demo.gif">Watch GIF</a></figcaption></figure></div>
-</article>
-<article class="card" id="pencil-clip">
-  <div class="copy"><p class="eyebrow">08 / From sketch to batch print</p><h3>Music stand pencil clip</h3><p>I designed a clip that keeps a pencil within reach on a music stand, then printed a batch of the finished design.</p></div>
-  <div class="gallery"><figure class="cad"><a href="assets/pencil-clip-cad.webp"><img src="assets/pencil-clip-cad.webp" alt="CAD model of the pencil clip with an eraser-end instruction" width="516" height="583" loading="lazy"></a><figcaption>CAD model</figcaption></figure><figure class="photo"><a href="assets/pencil-clip-finished.webp"><img src="assets/pencil-clip-finished.webp" alt="Finished blue pencil clip held in hand" width="300" height="534" loading="lazy"></a><figcaption>Finished print</figcaption></figure><figure class="photo"><a href="assets/pencil-clip-batch.webp"><img src="assets/pencil-clip-batch.webp" alt="Rows of blue pencil clips printing on one build plate" width="627" height="836" loading="lazy"></a><figcaption>Batch print</figcaption></figure><figure class="sketch"><a href="assets/pencil.webp"><img src="assets/pencil.webp" alt="Annotated sketch of a clip-on pencil holder" width="878" height="836" loading="lazy"></a><figcaption>Music stand pencil holder</figcaption></figure></div>
-</article>
-<article class="card" id="stencil">
-  <div class="copy"><p class="eyebrow">09 / BYU Aeronautics outreach</p><h3>BYU Aeronautics stencil</h3><p>I made a stencil for BYU Aeronautics outreach and used it to spray-paint the winged Y.</p></div>
-  <div class="gallery"><figure class="cad"><a href="assets/stencil-cad.webp"><img src="assets/stencil-cad.webp" alt="CAD model of the winged Y stencil" width="1089" height="478" loading="lazy"></a><figcaption>Stencil CAD</figcaption></figure><figure class="photo"><a href="assets/stencil-demo.webp"><img src="assets/stencil-demo.webp" alt="Blue winged Y spray-painted on a dark panel" width="300" height="168" loading="lazy"></a><figcaption>Spray-painted result · <a href="assets/stencil-demo.gif">Watch GIF</a></figcaption></figure></div>
-</article>
-<article class="card" id="clock">
-  <div class="copy"><p class="eyebrow">10 / Mechanical assembly</p><h3>Mantel clock</h3><p>The assembled clock pairs machined pillars with a brass schnauzer pendulum. The drawings show the dimensions and CAD views for both parts.</p></div>
-  <div class="gallery"><figure class="photo"><a href="assets/clock-demo.webp"><img src="assets/clock-demo.webp" alt="Assembled mantel clock with a brass schnauzer pendulum" width="300" height="534" loading="lazy"></a><figcaption>Full assembly · <a href="assets/clock-demo.gif">Watch GIF</a></figcaption></figure><figure class="cad"><a href="assets/clock-pillar.webp"><img src="assets/clock-pillar.webp" alt="Dimensioned drawing and CAD view of the mantel clock pillar" width="841" height="653" loading="lazy"></a><figcaption>Pillar drawing</figcaption></figure><figure class="cad"><a href="assets/clock-pendulum.webp"><img src="assets/clock-pendulum.webp" alt="Dimensioned drawing and CAD view of the schnauzer pendulum" width="831" height="644" loading="lazy"></a><figcaption>Pendulum drawing</figcaption></figure></div>
-</article>
-<article class="card" id="key-button">
-  <div class="copy"><p class="eyebrow">11 / CAD</p><h3>Car key replacement button</h3><p>I modeled a replacement button for a car key.</p></div>
-  <div class="gallery"><figure class="cad"><a href="assets/key-button.webp"><img src="assets/key-button.webp" alt="CAD model of a car key button with retention tabs" width="600" height="570" loading="lazy"></a><figcaption>Replacement button CAD</figcaption></figure></div>
-</article>
-<article class="card" id="sketches">
-  <div class="copy"><p class="eyebrow">12 / Early concept</p><h3>Plate holder support riser</h3><p>I measured the holder leg and friction pad, then sketched and printed a first prototype for a household plate holder.</p></div>
-  <div class="gallery"><figure class="sketch"><a href="assets/riser.webp"><img src="assets/riser.webp" alt="Dimensioned plate holder riser sketch with prototype photos" width="744" height="836" loading="lazy"></a><figcaption>Plate holder support riser</figcaption></figure></div>
-</article></div>
-  </section>
-  <section id="workbench" aria-labelledby="bench-title">
-    <div class="section-head"><h2 id="bench-title">Workbench</h2></div>
-    <p class="section-intro">I currently print on an Elegoo Centauri Carbon 2. Earlier setups included an Ender 3 and a Flashforge Adventurer 5M Pro.</p>
-    <div class="gallery printers"><figure class="photo"><a href="assets/cc2.webp"><img src="assets/cc2.webp" alt="Enclosed Elegoo Centauri Carbon 2 with filament spools" width="627" height="836" loading="lazy"></a><figcaption>Current · Elegoo Centauri Carbon 2</figcaption></figure><figure class="photo"><a href="assets/adm.webp"><img src="assets/adm.webp" alt="Flashforge Adventurer 5M Pro on a cabinet" width="627" height="836" loading="lazy"></a><figcaption>Previous · Adventurer 5M Pro</figcaption></figure><figure class="photo"><a href="assets/ender.webp"><img src="assets/ender.webp" alt="Open-frame 3D printer in the middle of a print" width="1115" height="836" loading="lazy"></a><figcaption>Previous · Ender 3 setup</figcaption></figure></div>
-  </section>
-  <section aria-labelledby="software-title">
-    <div class="section-head"><h2 id="software-title">Software projects</h2></div>
-    <dl class="software">
-        <div><dt><a href="https://skinndeep.github.io/plc-simulator/">PLC Simulator</a></dt><dd>Practice RSLogix 500-style ladder logic with simulated inputs and outputs. <a href="https://github.com/SkinnDeep/plc-simulator">Source</a></dd></div>
-        <div><dt><a href="https://github.com/SkinnDeep/OnWorks-Shortcuts">OnWorks Shortcuts</a></dt><dd>Use Onshape-style mouse navigation and keyboard shortcuts in SOLIDWORKS.</dd></div>
-      </dl>
-      <p class="note">I helped develop both software projects with AI assistance.</p>
 
-  </section>
-</main>
-<footer class="shell"><span>Isaac Skinner · Manufacturing Engineering</span><a href="https://github.com/SkinnDeep">GitHub ↗</a></footer>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./">Isaac Skinner</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#cad">CAD &amp; Builds</a>
+        <a href="#aircraft">Aircraft</a>
+        <a href="#software">Software</a>
+        <a href="#experience">Experience</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="https://github.com/SkinnDeep" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://cad.onshape.com/documents?resourceType=resourceuserowner&nodeId=6704287a196bea04a3e09a7a" target="_blank" rel="noopener noreferrer">Onshape</a>
+        <a href="https://www.linkedin.com/in/isaac-skinner/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+
+    <section class="intro" aria-label="Introduction">
+      <div class="intro-copy">
+        <h1>Isaac Skinner</h1>
+        <p class="intro-lead">
+          Manufacturing Engineering student at Brigham Young University, currently interning at <strong>L3Harris</strong> and previously at <strong>Northrop Grumman</strong>. I build parametric CAD parts, shop fabrication tooling, autonomous aircraft, and desktop engineering software.
+        </p>
+        <div class="intro-actions">
+          <a class="btn btn-primary" href="https://github.com/SkinnDeep" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn btn-secondary" href="https://cad.onshape.com/documents?resourceType=resourceuserowner&nodeId=6704287a196bea04a3e09a7a" target="_blank" rel="noopener noreferrer">Onshape Workspace</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/isaac-skinner/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+
+      <dl class="facts" aria-label="Profile summary">
+        <div class="facts-row">
+          <dt>Education</dt>
+          <dd>B.S. Manufacturing Engineering, BYU (3.80&nbsp;GPA)</dd>
+        </div>
+        <div class="facts-row">
+          <dt>Current</dt>
+          <dd>Manufacturing Engineering Intern, L3Harris</dd>
+        </div>
+        <div class="facts-row">
+          <dt>Leadership</dt>
+          <dd>President, BYU Aeronautics Association</dd>
+        </div>
+        <div class="facts-row">
+          <dt>Credentials</dt>
+          <dd>Secret Clearance, FAA Part 107, Six Sigma Green Belt (2027)</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="cad" class="section-block" aria-labelledby="cad-heading">
+      <div class="section-heading-row">
+        <h2 id="cad-heading">CAD, Fabrication &amp; 3D Printing</h2>
+        <a class="section-link" href="https://cad.onshape.com/documents?resourceType=resourceuserowner&nodeId=6704287a196bea04a3e09a7a" target="_blank" rel="noopener noreferrer">All Onshape Documents &#8599;</a>
+      </div>
+
+      <div class="cad-grid">
+
+        <figure class="cad-item">
+          <div class="pair-plate">
+            <a href="assets/toolbox-build.webp"><img src="assets/toolbox-build.webp" alt="TIG-tacked 20-gauge steel toolbox with cast handle and black printed spacer" width="1115" height="836"></a>
+            <a class="plate-cad" href="assets/toolbox-cad.webp"><img src="assets/toolbox-cad.webp" alt="CAD assembly of the sheet metal toolbox with handle and latch" width="930" height="580"></a>
+          </div>
+          <figcaption class="cad-caption">
+            <h3>Sheet Metal Toolbox</h3>
+            <p class="spec-meta">20-Gauge Mild Steel · TIG &amp; Printed Rim Spacer</p>
+            <p>Designed in CAD with a piano hinge, cast handle, and snap-fit spacer rim, then fabricated in the BYU shop.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="cad-item">
+          <div class="pair-plate">
+            <a href="assets/bend-gauge-print.webp"><img src="assets/bend-gauge-print.webp" alt="3D-printed angled bend gauge held against a bent sheet metal part" width="1115" height="836"></a>
+            <a class="plate-cad" href="assets/bend-gauge-cad.webp"><img src="assets/bend-gauge-cad.webp" alt="CAD model of the angled press-brake bend gauge with corner reliefs" width="719" height="596"></a>
+          </div>
+          <figcaption class="cad-caption">
+            <h3>Angled Press-Brake Bend Gauge</h3>
+            <p class="spec-meta">FDM Additive · Shop Alignment Tooling</p>
+            <p>Modeled and 3D printed to align manual press-brake bends and verify end-cap inset tolerances.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="cad-item">
+          <div class="pair-plate">
+            <a href="assets/honeycomb-print.webp"><img src="assets/honeycomb-print.webp" alt="Four assembled 3D-printed white honeycomb sections" width="627" height="836" loading="lazy"></a>
+            <a class="plate-cad" href="assets/honeycomb-cad.webp"><img src="assets/honeycomb-cad.webp" alt="CAD model of the four numbered wind tunnel honeycomb sections" width="645" height="634" loading="lazy"></a>
+          </div>
+          <figcaption class="cad-caption">
+            <h3>Wind Tunnel Airflow Honeycomb</h3>
+            <p class="spec-meta">4-Part Modular Print · BYU Aeronautics Outreach</p>
+            <p>Four-section 3D-printed honeycomb designed to straighten airflow in a small wind tunnel for outreach demos.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="cad-item">
+          <div class="pair-plate">
+            <a class="plate-contain" href="assets/clock-demo.webp"><img src="assets/clock-demo.webp" alt="Assembled mantel clock with machined pillars and brass schnauzer pendulum" width="300" height="534" loading="lazy"></a>
+            <a class="plate-cad" href="assets/clock-pillar.webp"><img src="assets/clock-pillar.webp" alt="Dimensioned engineering drawing and CAD view of the 6061-T651 clock pillar" width="841" height="653" loading="lazy"></a>
+          </div>
+          <figcaption class="cad-caption">
+            <h3>Machined Mantel Clock</h3>
+            <p class="spec-meta">6061-T651 Aluminum &amp; Brass · Engineering Drawings</p>
+            <p>Machined aluminum pillars paired with a brass pendulum, built from dimensioned manufacturing drawings.</p>
+          </figcaption>
+        </figure>
+
+      </div>
+
+      <p class="section-note">
+        Additive workbench: Elegoo Centauri Carbon 2 (alongside earlier Adventurer 5M Pro and Ender 3 setups) used for shop jigs, drone parts, and batch runs like clip-on music stand pencil holders.
+      </p>
+    </section>
+
+    <section id="aircraft" class="section-block" aria-labelledby="aircraft-heading">
+      <div class="section-heading-row">
+        <h2 id="aircraft-heading">FPV &amp; Fixed-Wing Aircraft</h2>
+      </div>
+
+      <p class="aircraft-lead">
+        As President of the BYU Aeronautics Association, I direct 4+ fixed-wing and multi-rotor aircraft teams, founded a quadcopter division, and oversee builds under FAA Part 107 rules (backed by a 2021 U.S. Air Force CSAF Flight School Scholarship).
+      </p>
+
+      <div class="aircraft-strip">
+        <figure class="aircraft-figure">
+          <a href="assets/fpv-pair.webp"><img src="assets/fpv-pair.webp" alt="Two custom-built carbon-fiber FPV quadcopters with mint propellers" width="1115" height="836" loading="lazy"></a>
+          <figcaption>Custom carbon-fiber FPV quadcopters</figcaption>
+        </figure>
+        <figure class="aircraft-figure">
+          <a href="assets/aircraft.webp"><img src="assets/aircraft.webp" alt="Open fixed-wing aircraft fuselage showing flight avionics and TBS Crossfire receiver" width="1115" height="836" loading="lazy"></a>
+          <figcaption>Fixed-wing avionics &amp; telemetry bay</figcaption>
+        </figure>
+        <figure class="aircraft-figure">
+          <a href="assets/whoop.webp"><img src="assets/whoop.webp" alt="Ducted Tiny Whoop micro quadcopter with custom PLA and TPU parts" width="627" height="836" loading="lazy"></a>
+          <figcaption>Tiny Whoop with custom PLA/TPU parts</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="software" class="section-block" aria-labelledby="software-heading">
+      <div class="section-heading-row">
+        <h2 id="software-heading">Selected Software</h2>
+      </div>
+
+      <div class="software-list">
+
+        <article class="software-row">
+          <div class="media-plate">
+            <img src="assets/images/statcraft-ui.png" alt="StatCraft desktop statistical interface showing factorial plots and worksheet data" width="1200" height="750" loading="lazy">
+          </div>
+          <div class="software-copy">
+            <h3>StatCraft</h3>
+            <p class="spec-meta">Python · PySide6 / Qt6 · R Workbench · v110.0</p>
+            <p>
+              Desktop statistical and quality analysis suite written as an open alternative to Minitab and JMP. Reads native MPX project files and runs Six Sigma control charts, factorial DOE, 3D response surfaces, and live R scripts.
+            </p>
+            <div class="row-links">
+              <a href="https://github.com/SkinnDeep/StatCraft" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+              <a href="statcraft/">Project Page</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="software-row">
+          <div class="media-plate">
+            <img src="assets/images/plc-simulator-ui.png" alt="RSLogix 500 browser PLC simulator showing hardware bench and ladder logic rungs" width="1200" height="750" loading="lazy">
+          </div>
+          <div class="software-copy">
+            <h3>RSLogix 500 PLC Simulator</h3>
+            <p class="spec-meta">React · Vite · MicroLogix 1000 Scan Engine</p>
+            <p>
+              Browser-based ladder logic trainer modeled after Rockwell's RSLogix 500 and the Allen-Bradley MicroLogix 1000. Runs a cyclic scan engine across toggle switches, pilot lamps, live bit tables, and a sheet-metal shear cell.
+            </p>
+            <div class="row-links">
+              <a href="https://github.com/SkinnDeep/plc-simulator" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+              <a href="https://skinndeep.github.io/plc-simulator/" target="_blank" rel="noopener noreferrer">Live App</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="software-row">
+          <div class="keymap-plate" aria-label="OnWorks CAD keymap bindings">
+            <div class="keymap-title">SOLIDWORKS &larr; ONSHAPE INPUT MAPPING</div>
+            <div class="keymap-grid">
+              <div class="keymap-item"><span>Orbit 3D View</span><kbd>RMB Drag</kbd></div>
+              <div class="keymap-item"><span>Normal To Face</span><kbd>N</kbd></div>
+              <div class="keymap-item"><span>Pan Viewport</span><kbd>MMB Drag</kbd></div>
+              <div class="keymap-item"><span>Smart Dimension</span><kbd>D</kbd></div>
+              <div class="keymap-item"><span>Reverse Model Zoom</span><kbd>Scroll</kbd></div>
+              <div class="keymap-item"><span>New 2D Sketch</span><kbd>S</kbd></div>
+            </div>
+          </div>
+          <div class="software-copy">
+            <h3>OnWorks</h3>
+            <p class="spec-meta">AutoHotkey v2 · SolidWorks .sldreg · Windows</p>
+            <p>
+              Input translator and SolidWorks registry setup that brings Onshape mouse navigation and single-key shortcuts into SolidWorks. Restores full preferences in one click on pooled lab and remote desktop machines.
+            </p>
+            <div class="row-links">
+              <a href="https://github.com/SkinnDeep/OnWorks-Shortcuts" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="experience" class="section-block" aria-labelledby="experience-heading">
+      <div class="section-heading-row">
+        <h2 id="experience-heading">Experience &amp; Aeronautics</h2>
+      </div>
+
+      <div class="ledger-list">
+
+        <article class="ledger-row">
+          <div>
+            <div class="ledger-org">L3Harris</div>
+            <div class="ledger-dates">Jun 2026 &ndash; Present</div>
+          </div>
+          <div class="ledger-detail">
+            <h3>Manufacturing Engineering Intern (Extended Co-op)</h3>
+            <ul class="ledger-bullets">
+              <li>Partnered with technicians on SMT placement machines to document undocumented procedures into 30 standardized training videos and 15 plant-wide process workflows.</li>
+              <li>Modeled cycle times across a 9-step non-linear high-mix, low-volume line to establish Kaizen production baselines and guide headcount planning.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="ledger-row">
+          <div>
+            <div class="ledger-org">Northrop Grumman</div>
+            <div class="ledger-dates">May 2025 &ndash; Aug 2025</div>
+          </div>
+          <div class="ledger-detail">
+            <h3>Manufacturing Engineering Intern</h3>
+            <ul class="ledger-bullets">
+              <li>Built two Excel data-retrieval tools used by 40+ manufacturing engineers, saving an estimated 400+ hours per year.</li>
+              <li>Categorized 800+ suppliers by capability and mapped 200+ internal specifications in PLM software to accelerate sourcing and design reviews.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="ledger-row">
+          <div>
+            <div class="ledger-org">BYU Aeronautics Association</div>
+            <div class="ledger-dates">May 2025 &ndash; Aug 2026</div>
+          </div>
+          <div class="ledger-detail">
+            <h3>President</h3>
+            <ul class="ledger-bullets">
+              <li>Directed 4+ fixed-wing and multi-rotor aircraft design teams and launched a new quadcopter division under FAA Part 107 flight compliance.</li>
+              <li>Awarded the U.S. Air Force CSAF Flight School Scholarship (2021), BYU Engineering Leadership Certificate (2026), and Eagle Scout Award (2019).</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Isaac Skinner &middot; BYU Manufacturing Engineering</span>
+      <div class="footer-links">
+        <a href="https://github.com/SkinnDeep" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://cad.onshape.com/documents?resourceType=resourceuserowner&nodeId=6704287a196bea04a3e09a7a" target="_blank" rel="noopener noreferrer">Onshape</a>
+        <a href="https://www.linkedin.com/in/isaac-skinner/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>
