@@ -5,11 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Isaac Skinner | Manufacturing &amp; Aerospace Systems</title>
   <meta name="description" content="Manufacturing Engineering portfolio for Isaac Skinner: CAD and shop fabrication, FPV aircraft, StatCraft, RSLogix 500 PLC Simulator, and OnWorks.">
+  <meta property="og:title" content="Isaac Skinner | Manufacturing &amp; Aerospace Systems">
+  <meta property="og:description" content="CAD and shop fabrication, FPV and fixed-wing aircraft, StatCraft, RSLogix 500 PLC Simulator, and aerospace manufacturing experience.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://skinndeep.github.io/assets/toolbox-build.webp">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="portfolio.css?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portfolio.css?v=4">
 </head>
 <body>
 
@@ -17,49 +23,67 @@
     <div class="shell header-inner">
       <a class="brand" href="./">Isaac Skinner</a>
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#cad">CAD &amp; Builds</a>
+        <a href="#cad">CAD</a>
         <a href="#aircraft">Aircraft</a>
         <a href="#software">Software</a>
         <a href="#experience">Experience</a>
         <span class="nav-divider" aria-hidden="true"></span>
-        <a href="https://github.com/SkinnDeep" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/isaac-skinner/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/SkinnDeep" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+        <a href="https://www.linkedin.com/in/isaac-skinner/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
       </nav>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <div class="mobile-nav-panel">
+          <a href="#cad">CAD &amp; Builds</a>
+          <a href="#aircraft">Aircraft</a>
+          <a href="#software">Software</a>
+          <a href="#experience">Experience</a>
+          <a href="https://github.com/SkinnDeep" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+          <a href="https://www.linkedin.com/in/isaac-skinner/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+        </div>
+      </details>
     </div>
   </header>
 
   <main class="shell">
 
-    <section class="intro" aria-label="Introduction">
-      <div class="intro-copy">
-        <h1>Isaac Skinner</h1>
-        <p class="intro-lead">
-          Manufacturing Engineering student at Brigham Young University, currently interning at <strong>L3Harris</strong> and previously at <strong>Northrop Grumman</strong>. I build parametric CAD parts, shop fabrication tooling, autonomous aircraft, and desktop engineering software.
-        </p>
-        <div class="intro-actions">
-          <a class="btn btn-primary" href="https://github.com/SkinnDeep" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="btn btn-secondary" href="https://www.linkedin.com/in/isaac-skinner/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </div>
-      </div>
+    <section class="hero" aria-label="Introduction">
+      <h1 class="hero-display">Isaac Skinner</h1>
 
-      <dl class="facts" aria-label="Profile summary">
-        <div class="facts-row">
-          <dt>Education</dt>
-          <dd>B.S. Manufacturing Engineering, BYU (3.80&nbsp;GPA)</dd>
+      <div class="hero-stage">
+        <div class="hero-copy-col">
+          <p class="hero-lead">
+            Manufacturing Engineering student at Brigham Young University, currently interning at <strong>L3Harris</strong> and previously at <strong>Northrop Grumman</strong>. I build parametric CAD parts, shop fabrication tooling, autonomous aircraft, and desktop engineering software.
+          </p>
+
+          <dl class="hero-meta" aria-label="Profile summary">
+            <div class="hero-meta-row">
+              <dt>Degree</dt>
+              <dd>B.S. Manufacturing Engineering, BYU (3.80&nbsp;GPA)</dd>
+            </div>
+            <div class="hero-meta-row">
+              <dt>Industry</dt>
+              <dd>L3Harris Co-op &middot; Former Northrop Grumman Intern</dd>
+            </div>
+            <div class="hero-meta-row">
+              <dt>Credentials</dt>
+              <dd>BYU Aeronautics President &middot; FAA Part 107 &middot; Six Sigma Green Belt (2027)</dd>
+            </div>
+          </dl>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="https://github.com/SkinnDeep" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+            <a class="link-quiet" href="https://www.linkedin.com/in/isaac-skinner/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+          </div>
         </div>
-        <div class="facts-row">
-          <dt>Current</dt>
-          <dd>Manufacturing Engineering Intern, L3Harris</dd>
-        </div>
-        <div class="facts-row">
-          <dt>Leadership</dt>
-          <dd>President, BYU Aeronautics Association</dd>
-        </div>
-        <div class="facts-row">
-          <dt>Credentials</dt>
-          <dd>FAA Part 107, Six Sigma Green Belt (2027)</dd>
-        </div>
-      </dl>
+
+        <figure class="hero-plate">
+          <a href="assets/toolbox-build.webp">
+            <img src="assets/toolbox-build.webp" alt="TIG-tacked 20-gauge mild steel toolbox with cast aluminum handle and black printed rim spacer" width="1115" height="836">
+          </a>
+          <figcaption>20-ga mild steel toolbox · CAD to TIG shop fabrication</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section id="cad" class="section-block" aria-labelledby="cad-heading">
@@ -67,31 +91,31 @@
         <h2 id="cad-heading">CAD, Fabrication &amp; 3D Printing</h2>
       </div>
 
-      <div class="cad-grid">
+      <div class="diptych-block">
+        <div class="diptych-grid">
+          <figure class="plate-frame">
+            <a class="plate-cad" href="assets/toolbox-cad.webp"><img src="assets/toolbox-cad.webp" alt="CAD assembly of the 20-gauge mild steel toolbox with handle and latch" width="930" height="580" loading="lazy"></a>
+            <figcaption>Toolbox CAD assembly</figcaption>
+          </figure>
+          <figure class="plate-frame">
+            <a href="assets/bend-gauge-print.webp"><img src="assets/bend-gauge-print.webp" alt="3D-printed angled bend gauge held against a bent sheet metal flange" width="1115" height="836" loading="lazy"></a>
+            <figcaption>Printed gauge checking press-brake bend</figcaption>
+          </figure>
+          <figure class="plate-frame">
+            <a class="plate-cad" href="assets/bend-gauge-cad.webp"><img src="assets/bend-gauge-cad.webp" alt="CAD model of the angled press-brake bend gauge with corner reliefs" width="719" height="596" loading="lazy"></a>
+            <figcaption>Bend gauge CAD with corner reliefs</figcaption>
+          </figure>
+        </div>
+        <div class="diptych-copy">
+          <h3>Sheet Metal Toolbox &amp; Press-Brake Bend Gauge</h3>
+          <p class="spec-meta">20-Gauge Mild Steel &middot; TIG Fabrication &middot; FDM Alignment Tooling</p>
+          <p>
+            Modeled the toolbox assembly with a piano hinge, cast handle, and printed snap-fit rim spacer, then 3D printed an angled bend gauge to align manual press-brake bends and verify end-cap inset tolerances in the BYU shop.
+          </p>
+        </div>
+      </div>
 
-        <figure class="cad-item">
-          <div class="pair-plate">
-            <a href="assets/toolbox-build.webp"><img src="assets/toolbox-build.webp" alt="TIG-tacked 20-gauge steel toolbox with cast handle and black printed spacer" width="1115" height="836"></a>
-            <a class="plate-cad" href="assets/toolbox-cad.webp"><img src="assets/toolbox-cad.webp" alt="CAD assembly of the sheet metal toolbox with handle and latch" width="930" height="580"></a>
-          </div>
-          <figcaption class="cad-caption">
-            <h3>Sheet Metal Toolbox</h3>
-            <p class="spec-meta">20-Gauge Mild Steel · TIG &amp; Printed Rim Spacer</p>
-            <p>Designed in CAD with a piano hinge, cast handle, and snap-fit spacer rim, then fabricated in the BYU shop.</p>
-          </figcaption>
-        </figure>
-
-        <figure class="cad-item">
-          <div class="pair-plate">
-            <a href="assets/bend-gauge-print.webp"><img src="assets/bend-gauge-print.webp" alt="3D-printed angled bend gauge held against a bent sheet metal part" width="1115" height="836"></a>
-            <a class="plate-cad" href="assets/bend-gauge-cad.webp"><img src="assets/bend-gauge-cad.webp" alt="CAD model of the angled press-brake bend gauge with corner reliefs" width="719" height="596"></a>
-          </div>
-          <figcaption class="cad-caption">
-            <h3>Angled Press-Brake Bend Gauge</h3>
-            <p class="spec-meta">FDM Additive · Shop Alignment Tooling</p>
-            <p>Modeled and 3D printed to align manual press-brake bends and verify end-cap inset tolerances.</p>
-          </figcaption>
-        </figure>
+      <div class="cad-pair-row">
 
         <figure class="cad-item">
           <div class="pair-plate">
@@ -100,7 +124,7 @@
           </div>
           <figcaption class="cad-caption">
             <h3>Wind Tunnel Airflow Honeycomb</h3>
-            <p class="spec-meta">4-Part Modular Print · BYU Aeronautics Outreach</p>
+            <p class="spec-meta">4-Part Modular Print &middot; BYU Aeronautics Outreach</p>
             <p>Four-section 3D-printed honeycomb designed to straighten airflow in a small wind tunnel for outreach demos.</p>
           </figcaption>
         </figure>
@@ -112,7 +136,7 @@
           </div>
           <figcaption class="cad-caption">
             <h3>Machined Mantel Clock</h3>
-            <p class="spec-meta">6061-T651 Aluminum &amp; Brass · Engineering Drawings</p>
+            <p class="spec-meta">6061-T651 Aluminum &amp; Brass &middot; Engineering Drawings</p>
             <p>Machined aluminum pillars paired with a brass pendulum, built from dimensioned manufacturing drawings.</p>
           </figcaption>
         </figure>
@@ -162,12 +186,12 @@
           </div>
           <div class="software-copy">
             <h3>StatCraft</h3>
-            <p class="spec-meta">Python · PySide6 / Qt6 · R Workbench · v110.0</p>
+            <p class="spec-meta">Python &middot; PySide6 / Qt6 &middot; R Workbench &middot; v110.0</p>
             <p>
               Desktop statistical and quality analysis suite written as an open alternative to Minitab and JMP. Reads native MPX project files and runs Six Sigma control charts, factorial DOE, 3D response surfaces, and live R scripts.
             </p>
             <div class="row-links">
-              <a href="https://github.com/SkinnDeep/StatCraft" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+              <a href="https://github.com/SkinnDeep/StatCraft" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a>
               <a href="statcraft/">Project Page</a>
             </div>
           </div>
@@ -179,37 +203,34 @@
           </div>
           <div class="software-copy">
             <h3>RSLogix 500 PLC Simulator</h3>
-            <p class="spec-meta">React · Vite · MicroLogix 1000 Scan Engine</p>
+            <p class="spec-meta">React &middot; Vite &middot; MicroLogix 1000 Scan Engine</p>
             <p>
               Browser-based ladder logic trainer modeled after Rockwell's RSLogix 500 and the Allen-Bradley MicroLogix 1000. Runs a cyclic scan engine across toggle switches, pilot lamps, live bit tables, and a sheet-metal shear cell.
             </p>
             <div class="row-links">
-              <a href="https://github.com/SkinnDeep/plc-simulator" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-              <a href="https://skinndeep.github.io/plc-simulator/" target="_blank" rel="noopener noreferrer">Live App</a>
+              <a href="https://github.com/SkinnDeep/plc-simulator" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a>
+              <a href="https://skinndeep.github.io/plc-simulator/" target="_blank" rel="noopener noreferrer">Live App &#8599;</a>
             </div>
           </div>
         </article>
 
         <article class="software-row">
-          <div class="keymap-plate" aria-label="OnWorks CAD keymap bindings">
-            <div class="keymap-title">SOLIDWORKS &larr; ONSHAPE INPUT MAPPING</div>
-            <div class="keymap-grid">
-              <div class="keymap-item"><span>Orbit 3D View</span><kbd>RMB Drag</kbd></div>
-              <div class="keymap-item"><span>Normal To Face</span><kbd>N</kbd></div>
-              <div class="keymap-item"><span>Pan Viewport</span><kbd>MMB Drag</kbd></div>
-              <div class="keymap-item"><span>Smart Dimension</span><kbd>D</kbd></div>
-              <div class="keymap-item"><span>Reverse Model Zoom</span><kbd>Scroll</kbd></div>
-              <div class="keymap-item"><span>New 2D Sketch</span><kbd>S</kbd></div>
-            </div>
+          <div class="keymap-ledger" aria-label="OnWorks CAD keymap bindings">
+            <div class="keymap-row"><span>Orbit 3D View</span><kbd>RMB Drag</kbd></div>
+            <div class="keymap-row"><span>Normal To Face</span><kbd>N</kbd></div>
+            <div class="keymap-row"><span>Pan Viewport</span><kbd>MMB Drag</kbd></div>
+            <div class="keymap-row"><span>Smart Dimension</span><kbd>D</kbd></div>
+            <div class="keymap-row"><span>Reverse Zoom</span><kbd>Scroll</kbd></div>
+            <div class="keymap-row"><span>New 2D Sketch</span><kbd>S</kbd></div>
           </div>
           <div class="software-copy">
             <h3>OnWorks</h3>
-            <p class="spec-meta">AutoHotkey v2 · SolidWorks .sldreg · Windows</p>
+            <p class="spec-meta">AutoHotkey v2 &middot; SolidWorks .sldreg &middot; Windows</p>
             <p>
               Input translator and SolidWorks registry setup that brings Onshape mouse navigation and single-key shortcuts into SolidWorks. Restores full preferences in one click on pooled lab and remote desktop machines.
             </p>
             <div class="row-links">
-              <a href="https://github.com/SkinnDeep/OnWorks-Shortcuts" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+              <a href="https://github.com/SkinnDeep/OnWorks-Shortcuts" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a>
             </div>
           </div>
         </article>
@@ -275,8 +296,8 @@
     <div class="shell footer-inner">
       <span>Isaac Skinner &middot; BYU Manufacturing Engineering</span>
       <div class="footer-links">
-        <a href="https://github.com/SkinnDeep" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/isaac-skinner/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/SkinnDeep" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+        <a href="https://www.linkedin.com/in/isaac-skinner/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
       </div>
     </div>
   </footer>
