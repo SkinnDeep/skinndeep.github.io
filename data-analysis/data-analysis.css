@@ -1,0 +1,353 @@
+/* Applied Data Analysis Sub-Portfolio Stylesheet
+   Extends ../portfolio.css with sticky header, Projects dropdown,
+   analytical summary ledger, and Quarto report theme overrides. */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--color-bg);
+}
+
+/* Brand & Breadcrumb Context */
+.brand-group {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+}
+
+/* Active Nav Link */
+.site-nav a.is-active,
+.nav-dropdown-trigger.is-active {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 5px;
+}
+
+/* Projects Dropdown Menu */
+.nav-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-ink-secondary);
+  background: transparent;
+  border: none;
+  padding: 6px 0;
+  cursor: pointer;
+  transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-dropdown-trigger svg {
+  width: 12px;
+  height: 12px;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) {
+  .nav-dropdown:hover .nav-dropdown-trigger,
+  .nav-dropdown-trigger:hover {
+    color: var(--color-ink);
+  }
+}
+
+.nav-dropdown.is-open .nav-dropdown-trigger svg,
+.nav-dropdown:hover .nav-dropdown-trigger svg,
+.nav-dropdown:focus-within .nav-dropdown-trigger svg {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 260px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 160ms;
+  z-index: 60;
+}
+
+.nav-dropdown.is-open .nav-dropdown-menu,
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav-dropdown-menu a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--color-ink);
+}
+
+.nav-dropdown-menu a:hover {
+  background-color: var(--color-bg);
+  text-decoration: none;
+  color: var(--color-accent);
+}
+
+.dropdown-item-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.dropdown-item-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-ink-muted);
+}
+
+/* Hero Plot Plate (White ggplot charts framed cleanly) */
+.hero-plot-frame {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  display: block;
+  overflow: hidden;
+}
+
+.hero-plot-frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+/* Analytical Media Plate */
+.media-plate-plot {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  overflow: hidden;
+}
+
+.media-plate-plot img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Key Findings Hairline Strip */
+.findings-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 28px;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding-block: 22px;
+  margin-top: 28px;
+}
+
+.finding-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.finding-value {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.finding-label {
+  font-size: 0.8125rem;
+  color: var(--color-ink-secondary);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* Mobile Dropdown Sub-items */
+.mobile-nav-sub {
+  padding-left: 24px !important;
+  font-size: 0.875rem !important;
+  color: var(--color-ink-secondary) !important;
+}
+
+/* =========================================================
+   Quarto Report Overrides (all_trails_analysis.html)
+   ========================================================= */
+body.quarto-light {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  --bs-body-bg: var(--color-bg);
+  --bs-body-color: var(--color-ink);
+  --bs-primary: var(--color-accent);
+  --bs-link-color: var(--color-accent);
+  --bs-link-hover-color: var(--color-accent-hover);
+  --bs-font-sans-serif: var(--font-sans);
+  --bs-font-monospace: var(--font-mono);
+}
+
+body.quarto-light #quarto-content {
+  padding-top: 24px;
+  padding-bottom: 56px;
+}
+
+body.quarto-light #title-block-header.quarto-title-block .title {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+
+body.quarto-light #title-block-header.quarto-title-block .subtitle {
+  font-family: var(--font-sans);
+  color: var(--color-ink-secondary);
+}
+
+body.quarto-light .quarto-title-meta-heading {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-ink-muted);
+}
+
+body.quarto-light .quarto-title-meta-contents {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+}
+
+body.quarto-light h1,
+body.quarto-light h2,
+body.quarto-light h3 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  scroll-margin-top: 84px;
+}
+
+body.quarto-light h1 {
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 8px;
+}
+
+body.quarto-light #quarto-margin-sidebar {
+  top: 80px;
+}
+
+body.quarto-light #TOC {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  top: 80px;
+  max-height: calc(100vh - 96px);
+}
+
+body.quarto-light .sidebar nav[role=doc-toc] ul > li > a.active,
+body.quarto-light .sidebar nav[role=doc-toc] ul > li > ul > li > a.active {
+  border-left-color: var(--color-accent);
+  color: var(--color-accent) !important;
+  font-weight: 500;
+}
+
+body.quarto-light div.sourceCode,
+body.quarto-light pre {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+}
+
+body.quarto-light code {
+  font-family: var(--font-mono);
+  color: var(--color-ink);
+}
+
+body.quarto-light .cell-output pre {
+  background-color: var(--color-surface-recessed);
+  border: 1px solid var(--color-border);
+}
+
+body.quarto-light table {
+  border-color: var(--color-border-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+body.quarto-light .cell-output-display img {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+}
+
+.report-back-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+}
+
+.report-back-bar a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.report-back-bar a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 860px) {
+  .keymap-ledger {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .findings-strip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .keymap-row {
+    flex-wrap: wrap;
+  }
+
+  .keymap-row kbd {
+    white-space: normal;
+  }
+}

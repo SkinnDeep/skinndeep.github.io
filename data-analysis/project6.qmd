@@ -1,0 +1,313 @@
+---
+title: "Mapping the Wild"
+subtitle: "What Makes a National Park Trail Worth Hiking?"
+author: "Isaac Skinner"
+format:
+  html:
+    embed-resources: true
+    toc: true
+    theme: cosmo
+    code-fold: show
+    code-summary: "Show code"
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+# 1. What Makes a Great Hike?
+
+What makes a hike worth remembering? Is it the scenic view at the end of a hard trail, the flora and fauna along the way, or perhaps just the satisfaction of completing a difficult hike?
+
+Using our data from over 3,000 trails, we'll explore which trail factors are associated with higher ratings and which parks provide the best overall hiking experience after accounting for these characteristics.
+
+Interestingly, point-to-point trails received the highest adjusted ratings among the three route types. Waterfalls and scenic views on out-and-back trails were also associated with higher ratings. However, we didn't find sufficient statistical evidence to conclude that the value of scenic views depends on the route type.
+
+After leveling the playing field, Fort Pickens came out on top among the parks included in our dataset, although there is considerable uncertainty surrounding its ranking. Let's take a closer look at how we arrived at these findings.
+
+# 2. Getting the Data!
+To better understand what makes a hiking trail enjoyable, we'll be looking at a dataset containing information on 3,313 trails across 58 national parks. The dataset includes trail ratings, physical characteristics, route types, and natural features such as waterfalls, wildlife, and scenic views.
+
+```{r}
+library(tidyverse)
+library(jsonlite)
+library(car)
+library(emmeans)
+library(patchwork)
+
+trails <- fromJSON("all_trails.json")
+
+glimpse(trails)
+```
+
+## Data Preparation
+
+Before building a statistical model, we need to understand what we're working with. Here, we'll look at the distribution of our data, check for missing values, and find any potential issues that could affect our analysis.
+
+```{r}
+summary(trails)
+
+colSums(is.na(trails))
+
+table(trails$difficulty_rating)
+
+table(trails$route_type)
+
+table(trails$average_rating)
+```
+
+Interestingly, the dataset contains no missing values. However, 116 trails have a rating of zero, despite the rating system being based on a scale of 1 to 5. We also see that trail difficulty is divided into four distinct categories (1, 3, 5, and 7), rather than being a continuous measurement.
+
+## Cleaning & Converting the Data
+
+Since we're interested in actual hiker experiences, we'll remove trails that have not received any reviews or valid ratings. We'll also convert trail length to miles and elevation gain to feet to make the results easier to interpret. Lastly, we'll convert variables such as trail difficulty, route type, and natural features into categorical variables for our statistical model.
+
+```{r}
+trails_clean <- trails %>% 
+  filter(average_rating > 0, number_of_reviews > 0) %>% 
+  mutate(
+    length_miles = length_meters / 1609.344,
+    elevation_gain_feet = elevation_gain_meters / 0.3048,
+    park_name = factor(park_name),
+    route_type = factor(route_type),
+    difficulty_rating = factor(difficulty_rating),
+    has_waterfall = factor(has_waterfall),
+    has_wildlife = factor(has_wildlife),
+    has_views = factor(has_views)
+  )
+
+glimpse(trails_clean)
+```
+
+```{r}
+nrow(trails_clean)
+
+summary(trails_clean$length_miles)
+
+summary(trails_clean$elevation_gain_feet)
+```
+
+After cleaning the data, we're left with 3,197 trails, retaining approximately 96.5% of our original dataset. The median trail length is 6.5 miles, with a median elevation gain of 1,148 feet.
+
+# 3. What Influences Trail Ratings?
+
+Now that our data is ready, we'll use multiple linear regression (ANCOVA) to determine which trail characteristics influence average ratings while accounting for other factors.
+
+We'll consider trail length, elevation gain, and difficulty to account for the physical challenge of a hike. We'll also include route type, waterfalls, wildlife, and scenic views to account for different aspects of someone's hiking experience. Including the national park name itself will allow us to compare between parks while controlling for these trail characteristics.
+
+One particularly interesting question is whether the value of a scenic view depends on the type of route. To investigate this, we'll include an interaction between route type and scenic views.
+
+```{r}
+model <- lm(
+  average_rating ~ park_name +
+    length_miles +
+    elevation_gain_feet +
+    difficulty_rating +
+    has_waterfall +
+    has_wildlife +
+    route_type * has_views,
+  data = trails_clean
+)
+
+summary(model)$r.squared
+summary(model)$adj.r.squared
+```
+
+Our model explains approximately 16.6% of the variation in trail ratings. While trail characteristics help explain differences in hiker satisfaction, there's likely many other factors that contribute to someone's overall hiking experience.
+
+| Variable | Why we included them |
+|---|---|
+| `park_name` | Accounts for differences between national parks. |
+| `length_miles` | Accounts for the physical distance of a hike. |
+| `elevation_gain_feet` | Accounts for the amount of climbing required. |
+| `difficulty_rating` | Accounts for the overall difficulty of a trail. |
+| `has_waterfall` | Determines whether waterfalls contribute to higher ratings. |
+| `has_wildlife` | Determines whether wildlife contributes to higher ratings. |
+| `route_type` | Evaluates whether trail layout affects ratings. |
+| `has_views` | Evaluates whether scenic views affect ratings. |
+| `route_type * has_views` | Determines whether the effect of scenic views depends on the route type. |
+
+## Does the Value of a Scenic View Depend on the Route?
+
+A scenic view may contribute more to someone's hiking experience on an out-and-back trail than on a loop. To determine whether this relationship exists, we'll use a Type II ANOVA with a significance level of 0.05.
+
+- **Null hypothesis:** The effect of scenic views on trail ratings does not depend on the route type.
+- **Alternative hypothesis:** The effect of scenic views on trail ratings depends on the route type.
+
+```{r}
+car::Anova(model, type = 2)
+```
+
+With a p-value of 0.0856, we fail to reject the null hypothesis at a significance level of 0.05. This means we don't have sufficient evidence to conclude that the effect of scenic views on trail ratings depends on the route type.
+
+```{r}
+plot(emmeans(model, specs = "route_type",
+             by = "has_views", type = "response")) +
+  labs(
+    title = "Trail Ratings by Route Type and Scenic Views",
+    x = "Adjusted Average Trail Rating",
+    y = "Route Type"
+  ) +
+  theme_minimal()
+```
+
+## Which Route Type Do Hikers Prefer?
+
+Does the layout of a trail make a difference in someone's hiking experience? To analyze route types fairly, we'll use estimated marginal means to account for the other variables in our model.
+
+We'll then use a Tukey-adjusted pairwise comparison at a significance level of 0.05 to determine whether there are statistically significant differences between route types, with an emphasis on loop and out-and-back trails.
+
+```{r}
+route_comps <- emmeans(model,
+                       specs = pairwise ~ route_type,
+                       type = "response",
+                       adjust = "tukey")
+
+route_comps$emmeans
+route_comps$contrasts
+```
+
+$$H_0: \mu_{\text{loop}} = \mu_{\text{out and back}}$$
+
+$$H_A: \mu_{\text{loop}} \neq \mu_{\text{out and back}}$$
+
+$$\alpha = 0.05$$
+
+Interestingly, loop trails have an adjusted rating approximately 0.08 stars higher than out-and-back trails. With a Tukey-adjusted p-value of 0.0229, this difference is statistically significant at our significance level of 0.05.
+
+However, point-to-point trails appear to be the crowd favorite, with an adjusted average rating of 4.51 stars. While all three route types differ significantly from one another, the actual differences in ratings are relatively tiny.
+
+## What Natural Features Do Hikers Value Most?
+
+Part of what makes hiking enjoyable is what we encounter along the path. But how much do waterfalls, wildlife, and scenic views actually contribute to a trail's rating? Using estimated marginal means, we can compare trails with and without these features while accounting for other trail characteristics.
+
+```{r}
+waterfall_comps <- emmeans(model,
+                           specs = pairwise ~ has_waterfall,
+                           type = "response")
+
+waterfall_comps$emmeans
+waterfall_comps$contrasts
+```
+
+```{r}
+wildlife_comps <- emmeans(model,
+                          specs = pairwise ~ has_wildlife,
+                          type = "response")
+
+wildlife_comps$emmeans
+wildlife_comps$contrasts
+```
+
+Both waterfalls and wildlife appear to positively contribute to a trail's rating. While waterfalls are associated with an increase of approximately 0.10 stars, wildlife only contributes an estimated increase of 0.04 stars. Both are statistically significant at our significance level of 0.05, although wildlife barely meets this threshold.
+
+```{r}
+view_comps <- emmeans(model,
+                      specs = pairwise ~ has_views | route_type,
+                      type = "response")
+
+view_comps$emmeans
+view_comps$contrasts
+```
+
+| Route Type | Estimated Benefit of Views | P-value |
+|---|---:|---:|
+| Loop | +0.0903 stars | 0.0551 |
+| Out and back | +0.1684 stars | <0.0001 |
+| Point to point | -0.0926 stars | 0.4519 |
+
+Interestingly, scenic views on out-and-back trails provide the largest estimated increase in ratings of all the natural features we examined, at approximately 0.17 stars. Waterfalls come in second, with an estimated increase of 0.10 stars.
+
+While scenic views appear to provide different benefits depending on the route type, our earlier interaction test did not find enough statistical evidence to confirm this relationship. We also can't conclude that scenic views negatively affect point-to-point trails, as this result was not statistically significant.
+
+# 4. Which National Park Comes Out on Top?
+
+Comparing national parks based only on their average trail ratings may not be entirely fair. Some parks may have more challenging hikes, while others may have more waterfalls or scenic views.
+
+Using estimated marginal means, we can "level the playing field" and compare national parks while accounting for these differences.
+
+```{r}
+#| fig-height: 14
+#| fig-width: 9
+
+park_means <- emmeans(model, specs = "park_name")
+park_df <- as.data.frame(park_means)
+
+ggplot(park_df, aes(x = emmean, y = reorder(park_name, emmean))) +
+  geom_pointrange(aes(xmin = lower.CL, xmax = upper.CL)) +
+  labs(
+    title = "National Park Trail Rankings",
+    subtitle = "Adjusted ratings with 95% confidence intervals",
+    x = "Adjusted Average Trail Rating",
+    y = "National Park"
+  ) +
+  theme_minimal()
+```
+
+After accounting for trail characteristics, Fort Pickens comes out on top, closely followed by Wolf Trap and Kenai Fjords. However, these parks also have pretty wide confidence intervals, meaning there is greater uncertainty surrounding their estimated ratings. While Fort Pickens has the highest estimated rating, we can't necessarily conclude that it is better than all other parks.
+
+# 5. How Reliable Are Our Results?
+
+Before drawing any final conclusions, we need to evaluate the four assumptions of our regression model: linearity, independence, normality, and equal variance (LINE). This will help us understand how much confidence we can have in our statistical findings.
+
+```{r}
+model_diagnostic_info <- broom::augment(model)
+
+p1 <- ggplot(data = model_diagnostic_info, 
+             aes(x = .fitted, y = .resid)) +
+  geom_point(alpha = 0.3) +
+  geom_smooth(se = FALSE, method = "lm") +
+  labs(
+    title = "Fitted vs. Residuals",
+    x = "Fitted Values",
+    y = "Residuals"
+  ) +
+  theme_minimal()
+
+p2 <- ggplot(data = model_diagnostic_info, 
+             aes(x = .resid)) +
+  geom_density() +
+  labs(
+    title = "Distribution of Residuals",
+    x = "Residuals",
+    y = "Density"
+  ) +
+  theme_minimal()
+
+p1 + p2
+```
+
+## Linearity & Equal Variance
+
+Looking at the fitted vs. residuals plot, we see several diagonal bands instead of a random scatter of points. This is largely due to trail ratings being recorded in discrete increments. The vertical spread also appears inconsistent, suggesting that the equal variance assumption is *violated*.
+
+## Normality
+
+The distribution of residuals is noticeably left-skewed rather than symmetric. This may be partially explained by the fact that trail ratings are capped at only five stars, with most trails receiving relatively high ratings.
+
+```{r}
+model_diagnostic_info %>%
+  summarize(skew = moments::skewness(.resid))
+```
+
+With a skewness value of -1.74, we can further confirm that our residuals are negatively skewed. The normality assumption is *not* satisfied.
+
+```{r}
+car::avPlots(model,
+             terms = ~ length_miles + elevation_gain_feet)
+```
+
+The added-variable plots show a slightly negative relationship between trail length and ratings and a positive relationship between elevation gain and ratings. While there is no obvious curvature, most observations are concentrated near the center, with a few potentially influential observations. As a result, linearity appears *reasonable*, but it is difficult to say from these alone.
+
+## Independence
+
+Although each observation represents one trail, some trails might overlap geographically or have the same reviewers. Without more information about how the data was collected, we cannot confidently verify the independence assumption.
+
+## Overall Model Reliability
+
+While our model provides some interesting insights into trail ratings, several assumptions are either violated or are too difficult to verify. Our relatively large sample size of 3,197 trails helps stave off some concerns regarding normality, but it does not resolve issues with equal variance or potential dependence. As a result, our statistical conclusions should be interpreted with some caution.
+
+# 6. Final Thoughts
+
+So, what makes a great hike? Based on our analysis, trail layout, physical difficulty, and natural features all appear to play a role. Point-to-point trails received the highest adjusted ratings, while waterfalls and scenic views on out-and-back trails provided some of the largest estimated benefits among natural features.
+
+Of course, a statistical model can't capture everything that makes the outdoors enjoyable. With only `16.6%` of the variation in trail ratings explained by our model, there's clearly more to a memorable hike than what we can measure in this dataset.

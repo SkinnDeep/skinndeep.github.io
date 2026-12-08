@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isaac Skinner | Applied Data &amp; Statistical Analysis</title>
+  <meta name="description" content="Applied statistical modeling, DOE, SPC, and data analysis portfolio for Isaac Skinner, Manufacturing Engineering student at BYU.">
+  <meta property="og:title" content="Isaac Skinner | Applied Data &amp; Statistical Analysis">
+  <meta property="og:description" content="Reproducible R, Quarto, and Python statistical analyses from a Manufacturing Engineering perspective.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../portfolio.css?v=4">
+  <link rel="stylesheet" href="data-analysis.css?v=1">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand-group">
+        <a class="brand" href="./">Isaac Skinner</a>
+        <span class="brand-sub">/ data-analysis</span>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="is-active" href="./">Home</a>
+        <div class="nav-dropdown" id="projects-dropdown">
+          <button class="nav-dropdown-trigger" type="button" aria-expanded="false" aria-controls="projects-menu">
+            Projects
+            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="nav-dropdown-menu" id="projects-menu" role="menu">
+            <a href="all_trails_analysis.html" role="menuitem">
+              <span class="dropdown-item-title">Mapping the Wild (AllTrails)</span>
+              <span class="dropdown-item-meta">R &middot; ANCOVA &middot; emmeans &middot; Quarto</span>
+            </a>
+            <a href="#projects" role="menuitem">
+              <span class="dropdown-item-title">All Analysis Projects</span>
+              <span class="dropdown-item-meta">Overview &amp; key findings</span>
+            </a>
+          </div>
+        </div>
+        <a href="#about">About</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="../">Main Portfolio</a>
+        <a href="https://github.com/SkinnDeep" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+        <a href="https://www.linkedin.com/in/isaac-skinner/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+      </nav>
+
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <div class="mobile-nav-panel">
+          <a href="./">Home</a>
+          <a href="#projects">Projects</a>
+          <a class="mobile-nav-sub" href="all_trails_analysis.html">Mapping the Wild (AllTrails)</a>
+          <a href="#about">About &amp; Skills</a>
+          <a href="../">Main Portfolio</a>
+          <a href="https://github.com/SkinnDeep" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+          <a href="https://www.linkedin.com/in/isaac-skinner/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main class="shell">
+
+    <section class="hero" aria-label="Introduction">
+      <h1 class="hero-display">Applied Data Analysis</h1>
+
+      <div class="hero-stage">
+        <div class="hero-copy-col">
+          <p class="hero-lead">
+            Manufacturing Engineering student at Brigham Young University (<strong>L3Harris</strong> Co-op, former <strong>Northrop Grumman</strong> Intern). I apply statistical modeling, Design of Experiments (DOE), and reproducible R &amp; Python workflows to turn noisy operational and observational datasets into clear engineering decisions.
+          </p>
+
+          <dl class="hero-meta" aria-label="Profile summary">
+            <div class="hero-meta-row">
+              <dt>Degree</dt>
+              <dd>B.S. Manufacturing Engineering, BYU (3.80&nbsp;GPA)</dd>
+            </div>
+            <div class="hero-meta-row">
+              <dt>Focus</dt>
+              <dd>Statistical Modeling &middot; DOE &middot; SPC &middot; Process Analysis</dd>
+            </div>
+            <div class="hero-meta-row">
+              <dt>Toolchain</dt>
+              <dd>R (tidyverse, emmeans, car) &middot; Quarto &middot; Python &middot; Minitab &middot; StatCraft</dd>
+            </div>
+          </dl>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="all_trails_analysis.html">Mapping the Wild Report &rarr;</a>
+            <a class="link-quiet" href="#about">Skills &amp; Background</a>
+          </div>
+        </div>
+
+        <figure class="hero-plate">
+          <a class="hero-plot-frame" href="all_trails_analysis.html">
+            <img src="assets/route-views-plot.png" alt="Estimated marginal means plot showing adjusted National Park trail ratings by route type and scenic views">
+          </a>
+          <figcaption>Mapping the Wild &middot; ANCOVA estimated marginal means across 3,197 National Park trails</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="projects" class="section-block" aria-labelledby="projects-heading">
+      <div class="section-heading-row">
+        <h2 id="projects-heading">Selected Analysis</h2>
+        <span class="spec-meta">Reproducible Reports &middot; R &amp; Quarto</span>
+      </div>
+
+      <div class="software-list">
+        <article class="software-row">
+          <a class="media-plate-plot" href="all_trails_analysis.html">
+            <img src="assets/park-rankings-plot.png" alt="National Park trail rankings with 95% confidence intervals after adjusting for trail difficulty, length, elevation, and features" loading="lazy">
+          </a>
+          <div class="software-copy">
+            <h3>Mapping the Wild: What Makes a National Park Trail Worth Hiking?</h3>
+            <p class="spec-meta">R &middot; Quarto &middot; ANCOVA &middot; Type II ANOVA &middot; emmeans &middot; 3,197 Trails</p>
+            <p>
+              Modeled hiker ratings across 3,313 trails and 58 National Parks to separate true park quality from trail characteristics like distance, elevation gain, difficulty, route geometry, waterfalls, wildlife, and scenic views. Evaluated the interaction between route type and scenic views, ran Tukey-adjusted pairwise comparisons, and audited LINE regression assumptions with residual and added-variable diagnostics.
+            </p>
+            <div class="row-links">
+              <a href="all_trails_analysis.html">Open Full Report &rarr;</a>
+              <a href="project6.qmd">View Quarto Source (.qmd)</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="findings-strip" aria-label="Key findings from Mapping the Wild">
+        <div class="finding-stat">
+          <span class="finding-value">4.51 &#9733;</span>
+          <span class="finding-label">Point-to-point trails earned the highest adjusted rating; loop trails scored +0.08 stars above out-and-back (p&nbsp;=&nbsp;0.0229).</span>
+        </div>
+        <div class="finding-stat">
+          <span class="finding-value">+0.17 &#9733;</span>
+          <span class="finding-label">Estimated rating lift from scenic views on out-and-back trails (p&nbsp;&lt;&nbsp;0.0001), followed by waterfalls (+0.10 stars).</span>
+        </div>
+        <div class="finding-stat">
+          <span class="finding-value">16.6% R&sup2;</span>
+          <span class="finding-label">Variance explained across 3,197 reviewed trails; diagnostic checks flagged left-skewed residuals (&minus;1.74) due to 5-star ceiling effects.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section-block" aria-labelledby="about-heading">
+      <div class="section-heading-row">
+        <h2 id="about-heading">About &amp; Analytical Toolkit</h2>
+        <span class="spec-meta">Manufacturing Engineering &middot; Applied Statistics</span>
+      </div>
+
+      <div class="ledger-list">
+        <article class="ledger-row">
+          <div>
+            <div class="ledger-org">Engineering + Data</div>
+            <div class="ledger-dates">BYU &middot; Class of 2027</div>
+          </div>
+          <div class="ledger-detail">
+            <h3>Why a Manufacturing Engineer Builds Statistical Pipelines</h3>
+            <ul class="ledger-bullets">
+              <li>On the shop floor, statistical rigor means knowing when variation is signal versus noise—whether modeling cycle times across a 9-step high-mix SMT line at L3Harris or comparing observational groups with ANCOVA and confidence intervals.</li>
+              <li>Built <a href="../statcraft/">StatCraft</a>, an open-source desktop statistical workbench with an R backend for DOE, SPC control charts, Gage R&amp;R, and capability analysis.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="ledger-row">
+          <div>
+            <div class="ledger-org">Skill Matrix</div>
+            <div class="ledger-dates">Statistics &amp; Software</div>
+          </div>
+          <div class="ledger-detail">
+            <div class="keymap-ledger">
+              <div class="keymap-row"><span>Statistical Modeling</span><kbd>ANCOVA / DOE / SPC</kbd></div>
+              <div class="keymap-row"><span>R Ecosystem</span><kbd>tidyverse / emmeans / car</kbd></div>
+              <div class="keymap-row"><span>Reproducible Reports</span><kbd>Quarto (.qmd)</kbd></div>
+              <div class="keymap-row"><span>Python &amp; Data</span><kbd>pandas / numpy / scipy</kbd></div>
+              <div class="keymap-row"><span>Industrial Analytics</span><kbd>Minitab / StatCraft / Power BI</kbd></div>
+              <div class="keymap-row"><span>Quality Credentials</span><kbd>Six Sigma Green Belt (2027)</kbd></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Isaac Skinner &middot; BYU Manufacturing Engineering</span>
+      <div class="footer-links">
+        <a href="../">Main Portfolio</a>
+        <a href="https://github.com/SkinnDeep" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+        <a href="https://www.linkedin.com/in/isaac-skinner/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var dropdown = document.getElementById('projects-dropdown');
+      if (!dropdown) return;
+      var trigger = dropdown.querySelector('.nav-dropdown-trigger');
+      trigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = dropdown.classList.toggle('is-open');
+        trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.addEventListener('click', function (e) {
+        if (!dropdown.contains(e.target)) {
+          dropdown.classList.remove('is-open');
+          trigger.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          dropdown.classList.remove('is-open');
+          trigger.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
